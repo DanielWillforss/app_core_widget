@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class RedTheme {
-  final ThemeData appTheme = ThemeData(
+  static final ThemeData appTheme = ThemeData(
     brightness: Brightness.dark,
 
     colorScheme: const ColorScheme.dark(
