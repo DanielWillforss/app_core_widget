@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RedTheme {
   static final ThemeData appTheme = ThemeData(
@@ -8,7 +8,6 @@ class RedTheme {
       primary: Color(0xFFE53935), // Main red
       secondary: Color(0xFFFF5252), // Accent red
       surface: Color(0xFF1E1E1E), // Cards
-      surfaceContainer: Color(0xFF1E1E1E),
       onSurface: Colors.white,
       onPrimary: Colors.white,
     ),
