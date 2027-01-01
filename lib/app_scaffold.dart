@@ -74,24 +74,23 @@ class AppScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => ScaffoldController(),
-      child: Builder(
-        builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: Text(context.watch<ScaffoldController>().title ?? appTitle),
-            actions: [
-              IconButton(
-                icon: const Icon(Icons.replay_outlined),
-
-                onPressed: context.read<ScaffoldController>().reloadCallback,
-              ),
-            ],
-          ), // global, defined once
-          body: home,
-          floatingActionButton: context
-              .watch<ScaffoldController>()
-              .floatingActionButton,
-          bottomNavigationBar: context.watch<ScaffoldController>().bottomNavBar,
-        ),
+      child: Consumer<ScaffoldController>(
+        builder: (context, controller, _) {
+          return Scaffold(
+            appBar: AppBar(
+              title: Text(controller.title ?? appTitle),
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.replay_outlined),
+                  onPressed: controller.reloadCallback,
+                ),
+              ],
+            ),
+            body: home,
+            floatingActionButton: controller.floatingActionButton,
+            bottomNavigationBar: controller.bottomNavBar,
+          );
+        },
       ),
     );
   }
